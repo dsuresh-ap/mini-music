@@ -18,7 +18,7 @@
   },
   "testTargets" : [
     {
-      "parallelizable" : true,
+      "parallelizable" : false,
       "target" : {
         "containerPath" : "container:Mini Music.xcodeproj",
         "identifier" : "1AE7E9522E933E83004E5154",
@@ -26,7 +26,7 @@
       }
     },
     {
-      "parallelizable" : true,
+      "parallelizable" : false,
       "target" : {
         "containerPath" : "container:Mini Music.xcodeproj",
         "identifier" : "1AE7E95C2E933E83004E5154",
