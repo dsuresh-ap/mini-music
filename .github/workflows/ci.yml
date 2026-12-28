@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: >
+          xcodebuild test
+          -project "Mini Music/Mini Music.xcodeproj"
+          -scheme "Mini Music"
+          -destination "platform=iOS Simulator,name=iPhone 17"
+          -skip-testing "Mini MusicUITests/MiniMusicUITests/testLaunchPerformance"
+          -resultBundlePath TestResults.xcresult
+          CODE_SIGNING_ALLOWED=NO
+      - name: Keep results of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: TestResults.xcresult
